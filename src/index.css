@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=El+Messiri:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cinzel", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-serif: "Cinzel", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-arabic-elegant: "El Messiri", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html[lang="ar"] {
+  --font-sans: "El Messiri", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "El Messiri", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: #FDFBF8;
+  color: #2A1B14;
+  font-family: var(--font-sans);
+}
+
+.bg-premium-gradient {
+  background-color: #FDFBF8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%2311B5B1' fill-opacity='0.1' d='M0,128L48,138.7C96,149,192,171,288,165.3C384,160,480,128,576,133.3C672,139,768,181,864,186.7C960,192,1056,160,1152,144C1248,128,1344,128,1392,128L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3Cpath fill='%2398B548' fill-opacity='0.15' d='M0,256L48,229.3C96,203,192,149,288,154.7C384,160,480,224,576,218.7C672,213,768,139,864,128C960,117,1056,171,1152,197.3C1248,224,1344,224,1392,224L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3Cpath fill='%237A2A53' fill-opacity='0.05' d='M0,64L48,85.3C96,107,192,149,288,144C384,139,480,85,576,96C672,107,768,181,864,202.7C960,224,1056,192,1152,170.7C1248,149,1344,139,1392,133.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: cover;
+  overflow: hidden;
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes floating-sparkle {
+  0% { opacity: 0.3; transform: translateY(0) scale(1); }
+  50% { opacity: 0.6; transform: translateY(-2px) scale(1.02); }
+  100% { opacity: 0.3; transform: translateY(0) scale(1); }
+}
+
+.btn-premium {
+  background: linear-gradient(135deg, #98B548 0%, #7A2A53 50%, #5D1F3F 100%);
+  position: relative;
+  overflow: hidden;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 15px rgba(122, 42, 83, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-premium::before {
+  content: '';
+  position: absolute;
+  inset: -20px; /* Expand slightly to allow for floating movement */
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,1) 0.5px, transparent 1px),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,1) 1px, transparent 1.5px),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,1) 0.5px, transparent 1px),
+    radial-gradient(circle at 30% 80%, rgba(255,255,255,1) 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 20%, rgba(255,255,255,1) 0.5px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.4;
+  animation: floating-sparkle 4s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.btn-premium:hover::before {
+  opacity: 0.8;
+  animation-duration: 3s;
+}
+
+.btn-premium:hover {
+  background: linear-gradient(135deg, #7A2A53 0%, #5D1F3F 50%, #42162D 100%);
+  box-shadow: 0 6px 20px rgba(122, 42, 83, 0.5);
+  transform: translateY(-2px);
+}
